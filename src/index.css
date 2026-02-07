@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface-900 text-slate-200 antialiased;
+  }
+}
+
+/* Hero background: gentle grid, no scan/pulse */
+.hero-bg {
+  --hero-color: rgba(6, 182, 212, 0.08);
+  --hero-color-2: rgba(6, 182, 212, 0.04);
+  background:
+    radial-gradient(circle at 50% 30%, var(--hero-color) 0%, transparent 55%),
+    linear-gradient(90deg, var(--hero-color-2) 1px, transparent 1px),
+    linear-gradient(var(--hero-color-2) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg {
+    animation: none;
+  }
+}
+
+/* Subtle circuit glow, no pulse */
+.circuit-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(6, 182, 212, 0.08) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* Realistic road with depth and texture */
+.road-asphalt {
+  background: 
+    linear-gradient(180deg, #334155 0%, #1e293b 35%, #0f172a 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 98px,
+      rgba(0, 0, 0, 0.1) 98px,
+      rgba(0, 0, 0, 0.1) 100px
+    );
+  box-shadow: 
+    inset 0 0 100px rgba(0, 0, 0, 0.6),
+    inset 0 10px 30px rgba(0, 0, 0, 0.4),
+    0 4px 20px rgba(0, 0, 0, 0.3);
+  border-top: 4px solid #94a3b8;
+  border-bottom: 4px solid #94a3b8;
+  position: relative;
+  overflow: hidden;
+}
+
+.road-asphalt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255, 255, 255, 0.02) 3px,
+      rgba(255, 255, 255, 0.02) 4px
+    );
+  pointer-events: none;
+}
+
+.road-center-line {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 28px,
+    #e2e8f0 28px,
+    #e2e8f0 44px
+  );
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* Particle effects */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(-10px) translateX(-10px); }
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Enhanced scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
